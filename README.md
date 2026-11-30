@@ -1,3 +1,5 @@
-# minimal-edi-package
-Minimal EML assembly line example, including a small subset of an NES-LTER
-dataset.
+# nes-lter-bongo-profiles
+Assembly of EDI data package for water column profile data from sensors on bongo net tows along the NES-LTER transect
+
+Resources
+Readme
