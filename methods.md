@@ -69,4 +69,4 @@ This package complements the NES-LTER transect zooplankton abundance data packag
 
 # References
 
-Jossi, J. W., Griswold, C. A., Prezioso, J., Taylor, M., & O’Reilly, J. 2005. Ecosystem Monitoring Program: Survey Operations Manual.
+Jossi, J. W., Griswold, C. A., Prezioso, J., Taylor, M., & O’Reilly, J. 2005. Ecosystem Monitoring Program: Survey Operations Manual. United States National Marine Fisheries Service Northeast Fisheries Center (U.S.); NOAA technical memorandum NMFS F/NEC-xx. http://globec.whoi.edu/BCO-DMO/Reports/Bongo-OperationsManual-2005.doc (Accessed 2026-12-02).
