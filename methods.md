@@ -65,8 +65,8 @@ This is the first version of this data package. It includes temperature and dept
 
 # Related packages
 
-This package complements the NES-LTER transect zooplankton abundance data package [knb-lter-nes.25] by providing the tow trajectory and environmental context for abundance calculations. Other related packages include the NES-LTER event log data package [knb-lter-nes.20] and zooplankton sample inventory [knb-lter-nes.24], which contains bongo tow metadata. Additional zooplankton and micronekton abundance data collected using the Isaacs-Kidd Midwater Trawl are also available [knb-lter-nes.34]. Hydrographic profiles collected during dedicated shipboard CTD casts are available separately through the Rolling Deck to Repository (R2R). These shipboard CTD casts are distinct from the bongo-wire CTD measurements included in this package.
+This package complements the NES-LTER transect zooplankton abundance data package [knb-lter-nes.25] by providing the tow trajectory and environmental context for abundance calculations. Other related packages include the NES-LTER event log data package [knb-lter-nes.20] and zooplankton sample inventory [knb-lter-nes.24], which contains bongo tow metadata. Additional zooplankton and micronekton abundance data collected using the Isaacs-Kidd Midwater Trawl are also available [knb-lter-nes.34]. Hydrographic profiles collected during dedicated shipboard CTD casts are available separately through  Rolling Deck to Repository (R2R; rvdata.us). These shipboard CTD casts are distinct from the bongo-wire CTD measurements included in this package.
 
 # References
 
-Jossi, J. W., Griswold, C. A., Prezioso, J., Taylor, M., & O’Reilly, J. Ecosystem Monitoring Program: Survey Operations Manual.
+Jossi, J. W., Griswold, C. A., Prezioso, J., Taylor, M., & O’Reilly, J. 2005. Ecosystem Monitoring Program: Survey Operations Manual.
