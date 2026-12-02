@@ -1,0 +1,92 @@
+---
+title: "Minimal EDI package generated using EMLassemblyline and ediutilities"
+author: "Joe Futrelle, Kate Morkeski"
+date: "rsys.date"
+output: html_notebook
+---
+
+Libraries used
+
+```{r}
+# two of the required packages are installed from GitHub
+# library(remotes)
+# remotes::install_github("EDIorg/EMLassemblyline")
+# remotes::install_github("WHOIGit/ediutilities")
+
+library(EMLassemblyline)
+library(ediutilities)
+library(here)
+library(lubridate)
+library(readr)
+here()
+
+```
+
+Read data table
+
+```{r}
+
+# tdr <- read_csv('input/nes-lter-bongo-tdr.csv')
+# ctd <- read_csv('input/nes-lter-bongo-ctd.csv')
+# px <- read_csv('input/nes-lter-bongo-px.csv')
+# offsets <- read_csv('input/nes-lter-bongo-offsets.csv')
+
+tdr <- read_csv('nes-lter-bongo-tdr.csv')
+ctd <- read_csv('nes-lter-bongo-ctd.csv')
+px <- read_csv('nes-lter-bongo-px.csv')
+offsets <- read_csv('nes-lter-bongo-tdr-offsets.csv')
+
+#data_table$date = ymd_hms(data_table$date)
+```
+
+
+
+Read the Excel metadata template and generate text templates used by
+EMLassemblyline
+
+```{r}
+
+excel_template <- 'nes-lter-bongo-profiles-info.xlsx'
+
+excel_to_template(here('nes-lter-bongo-profiles-info'), 'nes-lter-bongo-profiles', rights='CC0', file_type = ".md")
+
+  sheet_to_tsv(excel_template, 'ColumnHeadersTDR', 'attributes_nes-lter-bongo-tdr.txt')
+  sheet_to_tsv(excel_template, 'ColumnHeadersCTD', 'attributes_nes-lter-bongo-ctd.txt')
+  sheet_to_tsv(excel_template, 'ColumnHeadersPX', 'attributes_nes-lter-bongo-px.txt')
+  sheet_to_tsv(excel_template, 'ColumnHeadersOffsets', 'attributes_nes-lter-bongo-tdr-offsets.txt')
+  
+  sheet_to_tsv(excel_template, 'CategoricalVariables', 'catvars_nes-lter-bongo-tdr.txt')
+  sheet_to_tsv(excel_template, 'CategoricalVariables', 'catvars_nes-lter-bongo-ctd.txt')
+  sheet_to_tsv(excel_template, 'CategoricalVariables', 'catvars_nes-lter-bongo-px.txt')
+  
+sheet_to_tsv(excel_template, 'Personnel', 'personnel.txt')
+
+sheet_to_tsv(excel_template, 'Keywords', 'keywords.txt')
+
+sheet_to_tsv(excel_template, 'CustomUnits', 'custom_units.txt')
+
+  
+  
+```
+Generate the package and insert the parent project node into the resulting EML
+
+```{r}
+# add package ID
+pkg_id <- 'knb-lter-nes.37.1'
+
+make_eml(here(),
+         dataset.title='Temperature and depth profiles from bongo net tows on Northeast U.S. Shelf Long Term Ecological Research (NES-LTER) Transect cruises, ongoing since 2018',
+         data.table= c('nes-lter-bongo-tdr.csv', 'nes-lter-bongo-ctd.csv', 'nes-lter-bongo-px.csv', 'nes-lter-bongo-tdr-offsets.csv'), 
+         data.table.description= c('nes-lter-bongo-tdr', 'nes-lter-bongo-ctd', 'nes-lter-bongo-px', 'nes-lter-bongo-tdr-offsets'), 
+         data.table.name = c('TDR profiles', 'CTD profiles', 'PX profiles', 'TDR offsets'),
+         temporal.coverage = temporal_coverage(tdr$date_time_utc),
+         geographic.description = "NES-LTER Transect",
+         geographic.coordinates = c(41.3139, -70.5696, 39.7733, -70.8833),
+         maintenance.description = "ongoing",
+         user.id = "NES",
+         user.domain = "LTER",
+         package.id = pkg_id)
+
+project_insert(pkg_id, "parent_project_NESI-II_RAPID.txt")
+
+```
